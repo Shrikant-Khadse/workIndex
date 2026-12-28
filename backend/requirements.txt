@@ -1,0 +1,35 @@
+
+# Data Analysis
+pandas
+numpy
+scipy
+
+# Data Visualization
+matplotlib
+seaborn
+plotly
+
+# Backend API
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+
+# Database
+sqlalchemy
+pymysql
+cryptography
+
+# Environment Configuration
+python-dotenv
+
+# Reporting
+openpyxl
+
+# Jupyter Notebook
+jupyter
+ipykernel
+
+# Testing
+pytest
+httpx

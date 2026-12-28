@@ -1,0 +1,49 @@
+.wi-tooltip:not([hidden]) {
+  display:block;position:fixed;z-index:10000;pointer-events:none;max-width:min(300px,calc(100vw - 16px));
+  padding:8px 12px;border-radius:10px;background:#26302e;color:#fff;
+  box-shadow:0 5px 18px #15272025;font:500 12px/1.45 system-ui;overflow-wrap:anywhere;
+  font-variant-numeric:tabular-nums;
+}
+[data-readout]{cursor:help}
+[data-readout]:focus-visible{outline:2px solid #947453;outline-offset:3px;border-radius:4px}
+.dot-matrix .wi-muted,.stage-segments .wi-muted{opacity:.22}
+.mode-legend .wi-muted,.stage-list .wi-muted{opacity:.7}
+.app-workspace .wi-current i:is(.salary-column-track i,.mini-bar i),
+.app-workspace .salary-band-column:is(:hover,:focus-visible)>div>i{background:#ad865e}
+.app-workspace :is(.skill-rank-row,.city-row,.analytics-lollipop-row,.analytics-bar-item):is(:hover,:focus-visible,.wi-current) strong{color:#82562a}
+.analytics-table tbody tr:is(:hover,:focus-within) td{background-color:#7b938316}
+@keyframes wi-arrive{from{opacity:.3;translate:0 7px}to{opacity:1;translate:0 0}}
+@keyframes wi-rise{from{scale:1 0}to{scale:1 1}}
+@keyframes wi-draw{from{scale:0 1}to{scale:1 1}}
+@keyframes wi-pop{from{opacity:0;scale:.97}to{opacity:1;scale:1}}
+@media (prefers-reduced-motion:no-preference){
+  .wi-tooltip:not([hidden]){animation:wi-pop .12s ease-out}
+  .workspace-content :is(.analytics-page,.executive-dashboard,.analytics-panel,.dash-panel,.dash-kpi,.analytics-metric){
+    animation:wi-arrive .32s ease-out backwards;
+  }
+  :is(.dash-kpis,.analytics-metrics,.dash-grid)>:nth-child(2){animation-delay:45ms}
+  :is(.dash-kpis,.analytics-metrics,.dash-grid)>:nth-child(3){animation-delay:85ms}
+  :is(.dash-kpis,.analytics-metrics,.dash-grid)>:nth-child(n+4){animation-delay:120ms}
+  :is(.salary-column-track,.mini-bar,.salary-band-column>div)>i{
+    transform-origin:bottom;animation:wi-rise .5s cubic-bezier(.2,.75,.25,1) backwards;
+    transition:height .35s ease,filter .16s;
+  }
+  :is(.city-track,.analytics-track,.dash-progress)>span,.lollipop-track>i,.analytics-lollipop-row>div>i{
+    transform-origin:left;animation:wi-draw .52s ease-out backwards;transition:width .35s,filter .16s;
+  }
+  .dot-matrix>span,.stage-segments>span,.mode-legend>div,.stage-list>div{transition:opacity .16s,scale .18s}
+  .dot-matrix>span.wi-current{scale:1.22}
+  .app-sidebar .navigation-link svg,.dash-icon-button svg,.header-icon svg{transition:translate .2s,scale .2s,rotate .2s}
+  .app-sidebar .navigation-link.active svg:first-child{animation:wi-pop .24s ease-out}
+  .app-sidebar .navigation-link:is(:hover,:focus-visible) svg:first-child{scale:1.14;rotate:-6deg}
+  .navigation-link:is(:hover,:focus-visible) .navigation-arrow{translate:3px 0}
+  .dash-panel-heading .dash-icon-button:is(:hover,:focus-visible) svg{translate:2px -2px}
+  .app-shell :is(.ui-button,.navigation-link,.dash-icon-button):active:not(:disabled){scale:.96}
+  .analytics-table td{transition:background-color .15s}
+  .app-workspace :is(.dash-kpi,.analytics-metric,.analytics-panel,.dash-panel){transition:box-shadow .22s,border-color .22s,translate .22s}
+  @media (hover:hover){
+    .app-workspace :is(.dash-kpi,.analytics-metric):hover{translate:0 -3px;box-shadow:0 8px 20px #203c3215}
+    .app-workspace :is(.dash-panel,.analytics-panel):hover{border-color:#a2afa9;box-shadow:0 6px 18px #203c3210}
+    :is(.analytics-bar-item,.analytics-lollipop-row,.city-row,.skill-rank-row):hover :is(.analytics-track>span,.city-track>span,.lollipop-track>i,div>i){filter:brightness(.78)}
+  }
+}

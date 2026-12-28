@@ -1,0 +1,63 @@
+.global-filter-panel {display:grid; gap:13px; padding:16px 18px;}
+.gf-heading,.gf-heading>div,.gf-footer,.gf-actions {display:flex; align-items:center; gap:9px;}
+.gf-heading,.gf-footer {justify-content:space-between; flex-wrap:wrap;}
+.gf-heading h2 {font-size:14px; font-weight:600;}
+.gf-count {font-size:10px; background:var(--color-tile,var(--color-workspace)); color:var(--color-text-secondary); padding:4px 8px; border-radius:var(--radius-full);}
+.gf-more {display:flex; align-items:center; gap:5px; font-size:12px; color:var(--color-primary); padding:5px 8px; border-radius:var(--radius-sm);}
+.gf-more:hover {background:var(--color-surface-hover);}
+.gf-main-grid {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px;}
+.gf-field {display:flex; flex-direction:column; gap:5px; min-width:0;}
+.gf-field>span {font-size:11px; color:var(--color-text-secondary);}
+.gf-field select,.gf-field input {
+    min-width:0; width:100%; min-height:38px; font-size:12px;
+    color:var(--color-text); background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-md); padding:8px 10px;
+}
+.gf-field select {cursor:pointer;}
+.gf-field select:disabled {opacity:.65; cursor:not-allowed;}
+.gf-field input::placeholder {color:var(--color-text-secondary);}
+.gf-advanced {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; padding-top:12px; border-top:1px solid var(--color-border);}
+.gf-search-field,.gf-salary {display:grid; align-content:start; gap:7px; min-width:0;}
+.gf-search-input {position:relative; display:flex; align-items:center;}
+.gf-search-input svg {position:absolute; left:10px; color:var(--color-text-secondary); pointer-events:none;}
+.gf-search-input input {padding-left:31px;}
+.gf-help {font-size:11px; line-height:1.4; color:var(--color-text-secondary);}
+.gf-error {font-size:12px; color:var(--color-error);}
+.gf-error button {text-decoration:underline; color:inherit;}
+.gf-actions .ui-button {min-height:34px; padding:8px 14px; font-size:12px;}
+.gf-visually-hidden {position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
+@media (max-width:1100px) {
+    .gf-main-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+    .gf-advanced {grid-template-columns:repeat(2,minmax(0,1fr));}
+    .gf-salary {grid-column:1/-1; grid-template-columns:repeat(2,minmax(0,1fr));}
+    .gf-salary .gf-help {grid-column:1/-1;}
+}
+@media (max-width:540px) {
+    .global-filter-panel {padding:13px; gap:10px;}
+    .gf-main-grid,.gf-advanced,.gf-salary {grid-template-columns:1fr;}
+    .gf-salary {grid-column:auto;}
+    .gf-footer {align-items:flex-start;}
+}
+
+/* Compact desktop filters; preserve the existing form and validation. */
+.global-filter-panel{gap:8px;padding:10px 13px;background:linear-gradient(145deg,#f6f7f5,#eff0ef)}
+.gf-heading h2{font-size:12px}.gf-heading>div{gap:6px}
+.gf-count{font-size:10px;padding:2px 6px}
+.gf-more{padding:3px 6px;font-size:11px}
+.gf-main-grid{gap:8px}
+.gf-field{gap:3px}
+.gf-field select,.gf-field input{min-height:32px;padding:5px 8px;border-radius:8px;background:#f9faf7;font-size:11px}
+.gf-field>span{font-size:10px}
+.gf-search-input input{padding-left:31px}
+.gf-actions .ui-button{min-height:31px;padding:5px 10px;font-size:11px}
+.gf-footer{gap:5px}
+@container workspace (min-width:800px){
+.global-filter-panel{grid-template-columns:minmax(0,1fr) auto;align-items:end;column-gap:9px;row-gap:5px}
+.gf-heading,.gf-advanced,.global-filter-panel>.gf-help,.global-filter-panel>.gf-error{grid-column:1/-1}
+.gf-main-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gf-footer{justify-content:flex-end;flex-direction:column;align-items:flex-end}
+.gf-footer>.gf-help{font-size:9px;line-height:1.2}
+.global-filter-panel:has(.gf-advanced) .gf-main-grid{grid-column:1/-1}
+.global-filter-panel:has(.gf-advanced) .gf-footer{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between}
+}
+@container workspace (max-width:799px){.gf-main-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container workspace (max-width:400px){.gf-main-grid,.gf-advanced,.gf-salary{grid-template-columns:1fr}}

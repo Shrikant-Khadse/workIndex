@@ -1,0 +1,7031 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "WorkIndex",
+    "description": "Indian technology job-market analytics platform for recruitment intelligence, fresher opportunities, skill demand, salary benchmarking and career insights.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Root",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Health Check",
+        "operationId": "health_check_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/dashboard/overview": {
+      "get": {
+        "tags": [
+          "Dashboard"
+        ],
+        "summary": "Get filtered job market KPIs",
+        "operationId": "dashboard_overview_api_v1_dashboard_overview_get",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role Id"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Location Id"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "skill_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
+            }
+          },
+          {
+            "name": "work_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "On-site",
+                    "Remote",
+                    "Hybrid"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Work Mode"
+            }
+          },
+          {
+            "name": "career_stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "fresher",
+                "early_career",
+                "experienced",
+                "unknown"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Career Stage"
+            }
+          },
+          {
+            "name": "min_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Salary Lpa"
+            }
+          },
+          {
+            "name": "max_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Salary Lpa"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashboardOverview"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/filters/options": {
+      "get": {
+        "tags": [
+          "Filters"
+        ],
+        "summary": "Filter Options",
+        "operationId": "filter_options_api_v1_filters_options_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilterOptions"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/filters/companies": {
+      "get": {
+        "tags": [
+          "Filters"
+        ],
+        "summary": "Company Options",
+        "operationId": "company_options_api_v1_filters_companies_get",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "default": "",
+              "title": "Search"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchOptions"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/filters/skills": {
+      "get": {
+        "tags": [
+          "Filters"
+        ],
+        "summary": "Skill Options",
+        "operationId": "skill_options_api_v1_filters_skills_get",
+        "parameters": [
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 100,
+              "default": "",
+              "title": "Search"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchOptions"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/roles/overview": {
+      "get": {
+        "tags": [
+          "Role Intelligence"
+        ],
+        "summary": "Role Overview",
+        "operationId": "role_overview_api_v1_roles_overview_get",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role Id"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Location Id"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "skill_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
+            }
+          },
+          {
+            "name": "work_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "On-site",
+                    "Remote",
+                    "Hybrid"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Work Mode"
+            }
+          },
+          {
+            "name": "career_stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "fresher",
+                "early_career",
+                "experienced",
+                "unknown"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Career Stage"
+            }
+          },
+          {
+            "name": "min_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Salary Lpa"
+            }
+          },
+          {
+            "name": "max_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Salary Lpa"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoleOverviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/roles/top-skills": {
+      "get": {
+        "tags": [
+          "Role Intelligence"
+        ],
+        "summary": "Role Top Skills",
+        "operationId": "role_top_skills_api_v1_roles_top_skills_get",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role Id"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Location Id"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "skill_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
+            }
+          },
+          {
+            "name": "work_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "On-site",
+                    "Remote",
+                    "Hybrid"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Work Mode"
+            }
+          },
+          {
+            "name": "career_stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "fresher",
+                "early_career",
+                "experienced",
+                "unknown"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Career Stage"
+            }
+          },
+          {
+            "name": "min_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Salary Lpa"
+            }
+          },
+          {
+            "name": "max_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Salary Lpa"
+            }
+          },
+          {
+            "name": "top_n",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 25,
+              "minimum": 1,
+              "default": 10,
+              "title": "Top N"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RoleSkill"
+                  },
+                  "title": "Response Role Top Skills Api V1 Roles Top Skills Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/skills/overview": {
+      "get": {
+        "tags": [
+          "Skill Intelligence"
+        ],
+        "summary": "Get filtered skill demand analytics",
+        "operationId": "skill_overview_api_v1_skills_overview_get",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role Id"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Location Id"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "skill_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
+            }
+          },
+          {
+            "name": "work_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "On-site",
+                    "Remote",
+                    "Hybrid"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Work Mode"
+            }
+          },
+          {
+            "name": "career_stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "fresher",
+                "early_career",
+                "experienced",
+                "unknown"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Career Stage"
+            }
+          },
+          {
+            "name": "min_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Salary Lpa"
+            }
+          },
+          {
+            "name": "max_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Salary Lpa"
+            }
+          },
+          {
+            "name": "top_n",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Top N"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillOverviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/skills/pairs": {
+      "get": {
+        "tags": [
+          "Skill Intelligence"
+        ],
+        "summary": "Get advanced skill combination analytics",
+        "operationId": "skill_pairs_api_v1_skills_pairs_get",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role Id"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Location Id"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "skill_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
+            }
+          },
+          {
+            "name": "work_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "On-site",
+                    "Remote",
+                    "Hybrid"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Work Mode"
+            }
+          },
+          {
+            "name": "career_stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "fresher",
+                "early_career",
+                "experienced",
+                "unknown"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Career Stage"
+            }
+          },
+          {
+            "name": "min_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Salary Lpa"
+            }
+          },
+          {
+            "name": "max_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Salary Lpa"
+            }
+          },
+          {
+            "name": "top_n",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Top N"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "demand",
+                "lift",
+                "salary"
+              ],
+              "type": "string",
+              "default": "demand",
+              "title": "Sort By"
+            }
+          },
+          {
+            "name": "min_association_jobs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 30,
+              "title": "Min Association Jobs"
+            }
+          },
+          {
+            "name": "min_salary_samples",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 30,
+              "title": "Min Salary Samples"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillPairResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/skills/role-pairs": {
+      "get": {
+        "tags": [
+          "Skill Intelligence"
+        ],
+        "summary": "Get role-wise skill combinations",
+        "operationId": "role_skill_pairs_api_v1_skills_role_pairs_get",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role Id"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Location Id"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "skill_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
+            }
+          },
+          {
+            "name": "work_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "On-site",
+                    "Remote",
+                    "Hybrid"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Work Mode"
+            }
+          },
+          {
+            "name": "career_stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "fresher",
+                "early_career",
+                "experienced",
+                "unknown"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Career Stage"
+            }
+          },
+          {
+            "name": "min_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Salary Lpa"
+            }
+          },
+          {
+            "name": "max_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Salary Lpa"
+            }
+          },
+          {
+            "name": "top_n",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 25,
+              "minimum": 1,
+              "default": 10,
+              "title": "Top N"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RolePairResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/salary/overview": {
+      "get": {
+        "tags": [
+          "Salary Intelligence"
+        ],
+        "summary": "Salary Overview",
+        "operationId": "salary_overview_api_v1_salary_overview_get",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role Id"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Location Id"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "skill_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
+            }
+          },
+          {
+            "name": "work_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "On-site",
+                    "Remote",
+                    "Hybrid"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Work Mode"
+            }
+          },
+          {
+            "name": "career_stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "fresher",
+                "early_career",
+                "experienced",
+                "unknown"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Career Stage"
+            }
+          },
+          {
+            "name": "min_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Salary Lpa"
+            }
+          },
+          {
+            "name": "max_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Salary Lpa"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalaryOverviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/salary/comparison": {
+      "get": {
+        "tags": [
+          "Salary Intelligence"
+        ],
+        "summary": "Salary Comparison",
+        "operationId": "salary_comparison_api_v1_salary_comparison_get",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role Id"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Location Id"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "skill_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
+            }
+          },
+          {
+            "name": "work_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "On-site",
+                    "Remote",
+                    "Hybrid"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Work Mode"
+            }
+          },
+          {
+            "name": "career_stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "fresher",
+                "early_career",
+                "experienced",
+                "unknown"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Career Stage"
+            }
+          },
+          {
+            "name": "min_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Salary Lpa"
+            }
+          },
+          {
+            "name": "max_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Salary Lpa"
+            }
+          },
+          {
+            "name": "group_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "role",
+                "location",
+                "work_mode"
+              ],
+              "type": "string",
+              "default": "role",
+              "title": "Group By"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "median",
+                "average",
+                "coverage",
+                "demand"
+              ],
+              "type": "string",
+              "default": "median",
+              "title": "Sort By"
+            }
+          },
+          {
+            "name": "min_salary_samples",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10000,
+              "minimum": 1,
+              "default": 10,
+              "title": "Min Salary Samples"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SalaryComparisonResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/locations/overview": {
+      "get": {
+        "tags": [
+          "Location Intelligence"
+        ],
+        "summary": "Location Overview",
+        "operationId": "location_overview_api_v1_locations_overview_get",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role Id"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Location Id"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "skill_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
+            }
+          },
+          {
+            "name": "work_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "On-site",
+                    "Remote",
+                    "Hybrid"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Work Mode"
+            }
+          },
+          {
+            "name": "career_stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "fresher",
+                "early_career",
+                "experienced",
+                "unknown"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Career Stage"
+            }
+          },
+          {
+            "name": "min_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Salary Lpa"
+            }
+          },
+          {
+            "name": "max_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Salary Lpa"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "demand",
+                "fresher_jobs",
+                "fresher_percentage",
+                "remote_jobs",
+                "salary_coverage"
+              ],
+              "type": "string",
+              "default": "demand",
+              "title": "Sort By"
+            }
+          },
+          {
+            "name": "min_jobs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Min Jobs"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationOverviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/locations/breakdown": {
+      "get": {
+        "tags": [
+          "Location Intelligence"
+        ],
+        "summary": "Location Breakdown",
+        "operationId": "location_breakdown_api_v1_locations_breakdown_get",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role Id"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Location Id"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "skill_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
+            }
+          },
+          {
+            "name": "work_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "On-site",
+                    "Remote",
+                    "Hybrid"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Work Mode"
+            }
+          },
+          {
+            "name": "career_stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "fresher",
+                "early_career",
+                "experienced",
+                "unknown"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Career Stage"
+            }
+          },
+          {
+            "name": "min_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Salary Lpa"
+            }
+          },
+          {
+            "name": "max_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Salary Lpa"
+            }
+          },
+          {
+            "name": "top_n",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 25,
+              "minimum": 1,
+              "default": 10,
+              "title": "Top N"
+            }
+          },
+          {
+            "name": "min_jobs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Min Jobs"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocationBreakdownResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies/overview": {
+      "get": {
+        "tags": [
+          "Company Intelligence"
+        ],
+        "summary": "Company Overview",
+        "operationId": "company_overview_api_v1_companies_overview_get",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role Id"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Location Id"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "skill_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
+            }
+          },
+          {
+            "name": "work_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "On-site",
+                    "Remote",
+                    "Hybrid"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Work Mode"
+            }
+          },
+          {
+            "name": "career_stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "fresher",
+                "early_career",
+                "experienced",
+                "unknown"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Career Stage"
+            }
+          },
+          {
+            "name": "min_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Salary Lpa"
+            }
+          },
+          {
+            "name": "max_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Salary Lpa"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 150
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "demand",
+                "fresher_jobs",
+                "fresher_percentage",
+                "average_salary",
+                "median_salary",
+                "salary_coverage"
+              ],
+              "type": "string",
+              "default": "demand",
+              "title": "Sort By"
+            }
+          },
+          {
+            "name": "min_jobs",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Min Jobs"
+            }
+          },
+          {
+            "name": "min_salary_samples",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10000,
+              "minimum": 1,
+              "default": 10,
+              "title": "Min Salary Samples"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyOverviewResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/companies/profile": {
+      "get": {
+        "tags": [
+          "Company Intelligence"
+        ],
+        "summary": "Company Profile",
+        "operationId": "company_profile_api_v1_companies_profile_get",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role Id"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Location Id"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "skill_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
+            }
+          },
+          {
+            "name": "work_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "On-site",
+                    "Remote",
+                    "Hybrid"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Work Mode"
+            }
+          },
+          {
+            "name": "career_stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "fresher",
+                "early_career",
+                "experienced",
+                "unknown"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Career Stage"
+            }
+          },
+          {
+            "name": "min_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Salary Lpa"
+            }
+          },
+          {
+            "name": "max_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Salary Lpa"
+            }
+          },
+          {
+            "name": "top_n",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 25,
+              "minimum": 1,
+              "default": 10,
+              "title": "Top N"
+            }
+          },
+          {
+            "name": "min_salary_samples",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10000,
+              "minimum": 1,
+              "default": 10,
+              "title": "Min Salary Samples"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyProfileResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/career/match": {
+      "post": {
+        "tags": [
+          "Career Intelligence"
+        ],
+        "summary": "Career Match",
+        "operationId": "career_match_api_v1_career_match_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CareerMatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CareerMatchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/career/skill-gap": {
+      "post": {
+        "tags": [
+          "Career Intelligence"
+        ],
+        "summary": "Skill Gap",
+        "operationId": "skill_gap_api_v1_career_skill_gap_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SkillGapRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SkillGapResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs": {
+      "get": {
+        "tags": [
+          "Job Explorer"
+        ],
+        "summary": "Jobs",
+        "operationId": "jobs_api_v1_jobs_get",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role Id"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Location Id"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "skill_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
+            }
+          },
+          {
+            "name": "work_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "On-site",
+                    "Remote",
+                    "Hybrid"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Work Mode"
+            }
+          },
+          {
+            "name": "career_stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "fresher",
+                "early_career",
+                "experienced",
+                "unknown"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Career Stage"
+            }
+          },
+          {
+            "name": "min_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Salary Lpa"
+            }
+          },
+          {
+            "name": "max_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Salary Lpa"
+            }
+          },
+          {
+            "name": "search",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 150
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Search"
+            }
+          },
+          {
+            "name": "valid_salary_only",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false,
+              "title": "Valid Salary Only"
+            }
+          },
+          {
+            "name": "sort_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "job_id",
+                "title",
+                "salary_high",
+                "salary_low",
+                "experience_low"
+              ],
+              "type": "string",
+              "default": "job_id",
+              "title": "Sort By"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100000,
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 25,
+              "title": "Page Size"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobExplorerResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{job_id}": {
+      "get": {
+        "tags": [
+          "Job Explorer"
+        ],
+        "summary": "Job Detail",
+        "operationId": "job_detail_api_v1_jobs__job_id__get",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "title": "Job Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobDetailResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/insights": {
+      "get": {
+        "tags": [
+          "Business Insights"
+        ],
+        "summary": "Business Insights",
+        "operationId": "business_insights_api_v1_insights_get",
+        "parameters": [
+          {
+            "name": "role_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role Id"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Location Id"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "skill_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
+            }
+          },
+          {
+            "name": "work_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "On-site",
+                    "Remote",
+                    "Hybrid"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Work Mode"
+            }
+          },
+          {
+            "name": "career_stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "fresher",
+                "early_career",
+                "experienced",
+                "unknown"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Career Stage"
+            }
+          },
+          {
+            "name": "min_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Salary Lpa"
+            }
+          },
+          {
+            "name": "max_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Salary Lpa"
+            }
+          },
+          {
+            "name": "min_salary_samples",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10000,
+              "minimum": 1,
+              "default": 10,
+              "title": "Min Salary Samples"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BusinessInsightsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports/catalog": {
+      "get": {
+        "tags": [
+          "Reports and Exports"
+        ],
+        "summary": "Report Catalog",
+        "operationId": "report_catalog_api_v1_reports_catalog_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportCatalogResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports/export/{report_type}": {
+      "get": {
+        "tags": [
+          "Reports and Exports"
+        ],
+        "summary": "Download Report",
+        "operationId": "download_report_api_v1_reports_export__report_type__get",
+        "parameters": [
+          {
+            "name": "report_type",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "jobs",
+                "roles",
+                "skills",
+                "locations",
+                "companies",
+                "salary",
+                "insights"
+              ],
+              "type": "string",
+              "title": "Report Type"
+            }
+          },
+          {
+            "name": "role_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Role Id"
+            }
+          },
+          {
+            "name": "location_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Location Id"
+            }
+          },
+          {
+            "name": "company_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Company Id"
+            }
+          },
+          {
+            "name": "skill_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "exclusiveMinimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Skill Id"
+            }
+          },
+          {
+            "name": "work_mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "On-site",
+                    "Remote",
+                    "Hybrid"
+                  ],
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Work Mode"
+            }
+          },
+          {
+            "name": "career_stage",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "all",
+                "fresher",
+                "early_career",
+                "experienced",
+                "unknown"
+              ],
+              "type": "string",
+              "default": "all",
+              "title": "Career Stage"
+            }
+          },
+          {
+            "name": "min_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Min Salary Lpa"
+            }
+          },
+          {
+            "name": "max_salary_lpa",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number",
+                  "minimum": 0
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Max Salary Lpa"
+            }
+          },
+          {
+            "name": "min_salary_samples",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10000,
+              "minimum": 1,
+              "default": 10,
+              "title": "Min Salary Samples"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "BusinessInsightItem": {
+        "properties": {
+          "insight_id": {
+            "type": "string",
+            "title": "Insight Id"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "metric_value": {
+            "type": "number",
+            "title": "Metric Value"
+          },
+          "metric_unit": {
+            "type": "string",
+            "enum": [
+              "count",
+              "percentage",
+              "lpa"
+            ],
+            "title": "Metric Unit"
+          },
+          "numerator": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Numerator"
+          },
+          "denominator": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Denominator"
+          },
+          "sample_size": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sample Size"
+          },
+          "entity_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Entity Label"
+          },
+          "target_page": {
+            "type": "string",
+            "title": "Target Page"
+          },
+          "filter_key": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filter Key"
+          },
+          "filter_value": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filter Value"
+          }
+        },
+        "type": "object",
+        "required": [
+          "insight_id",
+          "category",
+          "title",
+          "description",
+          "metric_value",
+          "metric_unit",
+          "target_page"
+        ],
+        "title": "BusinessInsightItem"
+      },
+      "BusinessInsightsResponse": {
+        "properties": {
+          "total_jobs": {
+            "type": "integer",
+            "title": "Total Jobs"
+          },
+          "fresher_jobs": {
+            "type": "integer",
+            "title": "Fresher Jobs"
+          },
+          "early_career_jobs": {
+            "type": "integer",
+            "title": "Early Career Jobs"
+          },
+          "valid_salary_jobs": {
+            "type": "integer",
+            "title": "Valid Salary Jobs"
+          },
+          "snapshot_start": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot Start"
+          },
+          "snapshot_end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot End"
+          },
+          "min_salary_samples": {
+            "type": "integer",
+            "title": "Min Salary Samples"
+          },
+          "total_insights": {
+            "type": "integer",
+            "title": "Total Insights"
+          },
+          "insights": {
+            "items": {
+              "$ref": "#/components/schemas/BusinessInsightItem"
+            },
+            "type": "array",
+            "title": "Insights"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_jobs",
+          "fresher_jobs",
+          "early_career_jobs",
+          "valid_salary_jobs",
+          "snapshot_start",
+          "snapshot_end",
+          "min_salary_samples",
+          "total_insights",
+          "insights"
+        ],
+        "title": "BusinessInsightsResponse"
+      },
+      "CareerMatchItem": {
+        "properties": {
+          "match_rank": {
+            "type": "integer",
+            "title": "Match Rank"
+          },
+          "job_id": {
+            "type": "integer",
+            "title": "Job Id"
+          },
+          "job_title": {
+            "type": "string",
+            "title": "Job Title"
+          },
+          "company_id": {
+            "type": "integer",
+            "title": "Company Id"
+          },
+          "company_name": {
+            "type": "string",
+            "title": "Company Name"
+          },
+          "role_id": {
+            "type": "integer",
+            "title": "Role Id"
+          },
+          "role_name": {
+            "type": "string",
+            "title": "Role Name"
+          },
+          "location_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Id"
+          },
+          "city_name": {
+            "type": "string",
+            "title": "City Name"
+          },
+          "work_mode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Work Mode"
+          },
+          "is_fresher_friendly": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Fresher Friendly"
+          },
+          "salary_midpoint_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Salary Midpoint Lpa"
+          },
+          "recorded_skill_count": {
+            "type": "integer",
+            "title": "Recorded Skill Count"
+          },
+          "matched_skill_count": {
+            "type": "integer",
+            "title": "Matched Skill Count"
+          },
+          "missing_skill_count": {
+            "type": "integer",
+            "title": "Missing Skill Count"
+          },
+          "match_percentage": {
+            "type": "number",
+            "title": "Match Percentage"
+          },
+          "matched_skills": {
+            "items": {
+              "$ref": "#/components/schemas/CareerSkillItem"
+            },
+            "type": "array",
+            "title": "Matched Skills"
+          },
+          "missing_skills": {
+            "items": {
+              "$ref": "#/components/schemas/CareerSkillItem"
+            },
+            "type": "array",
+            "title": "Missing Skills"
+          }
+        },
+        "type": "object",
+        "required": [
+          "match_rank",
+          "job_id",
+          "job_title",
+          "company_id",
+          "company_name",
+          "role_id",
+          "role_name",
+          "location_id",
+          "city_name",
+          "work_mode",
+          "is_fresher_friendly",
+          "salary_midpoint_lpa",
+          "recorded_skill_count",
+          "matched_skill_count",
+          "missing_skill_count",
+          "match_percentage",
+          "matched_skills",
+          "missing_skills"
+        ],
+        "title": "CareerMatchItem"
+      },
+      "CareerMatchRequest": {
+        "properties": {
+          "role_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role Id"
+          },
+          "location_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Id"
+          },
+          "company_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company Id"
+          },
+          "skill_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Skill Id"
+          },
+          "work_mode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "On-site",
+                  "Remote",
+                  "Hybrid"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Work Mode"
+          },
+          "career_stage": {
+            "type": "string",
+            "enum": [
+              "all",
+              "fresher",
+              "early_career",
+              "experienced",
+              "unknown"
+            ],
+            "title": "Career Stage",
+            "default": "all"
+          },
+          "min_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Salary Lpa"
+          },
+          "max_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Salary Lpa"
+          },
+          "selected_skill_ids": {
+            "items": {
+              "type": "integer",
+              "exclusiveMinimum": 0.0
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Selected Skill Ids"
+          },
+          "min_match_percentage": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Min Match Percentage",
+            "default": 1
+          },
+          "top_n": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Top N",
+            "default": 25
+          }
+        },
+        "type": "object",
+        "required": [
+          "selected_skill_ids"
+        ],
+        "title": "CareerMatchRequest"
+      },
+      "CareerMatchResponse": {
+        "properties": {
+          "total_jobs": {
+            "type": "integer",
+            "title": "Total Jobs"
+          },
+          "jobs_with_recorded_skills": {
+            "type": "integer",
+            "title": "Jobs With Recorded Skills"
+          },
+          "jobs_without_recorded_skills": {
+            "type": "integer",
+            "title": "Jobs Without Recorded Skills"
+          },
+          "jobs_with_any_match": {
+            "type": "integer",
+            "title": "Jobs With Any Match"
+          },
+          "full_match_jobs": {
+            "type": "integer",
+            "title": "Full Match Jobs"
+          },
+          "qualifying_jobs": {
+            "type": "integer",
+            "title": "Qualifying Jobs"
+          },
+          "average_match_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Match Percentage"
+          },
+          "min_match_percentage": {
+            "type": "number",
+            "title": "Min Match Percentage"
+          },
+          "selected_skills": {
+            "items": {
+              "$ref": "#/components/schemas/CareerSkillItem"
+            },
+            "type": "array",
+            "title": "Selected Skills"
+          },
+          "match_distribution": {
+            "items": {
+              "$ref": "#/components/schemas/MatchBandItem"
+            },
+            "type": "array",
+            "title": "Match Distribution"
+          },
+          "matches": {
+            "items": {
+              "$ref": "#/components/schemas/CareerMatchItem"
+            },
+            "type": "array",
+            "title": "Matches"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_jobs",
+          "jobs_with_recorded_skills",
+          "jobs_without_recorded_skills",
+          "jobs_with_any_match",
+          "full_match_jobs",
+          "qualifying_jobs",
+          "average_match_percentage",
+          "min_match_percentage",
+          "selected_skills",
+          "match_distribution",
+          "matches"
+        ],
+        "title": "CareerMatchResponse"
+      },
+      "CareerSkillItem": {
+        "properties": {
+          "skill_id": {
+            "type": "integer",
+            "title": "Skill Id"
+          },
+          "skill_name": {
+            "type": "string",
+            "title": "Skill Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "skill_id",
+          "skill_name"
+        ],
+        "title": "CareerSkillItem"
+      },
+      "CompanyItem": {
+        "properties": {
+          "company_id": {
+            "type": "integer",
+            "title": "Company Id"
+          },
+          "company_name": {
+            "type": "string",
+            "title": "Company Name"
+          },
+          "company_rank": {
+            "type": "integer",
+            "title": "Company Rank"
+          },
+          "total_jobs": {
+            "type": "integer",
+            "title": "Total Jobs"
+          },
+          "role_categories": {
+            "type": "integer",
+            "title": "Role Categories"
+          },
+          "locations": {
+            "type": "integer",
+            "title": "Locations"
+          },
+          "fresher_jobs": {
+            "type": "integer",
+            "title": "Fresher Jobs"
+          },
+          "early_career_jobs": {
+            "type": "integer",
+            "title": "Early Career Jobs"
+          },
+          "unknown_experience_jobs": {
+            "type": "integer",
+            "title": "Unknown Experience Jobs"
+          },
+          "valid_salary_jobs": {
+            "type": "integer",
+            "title": "Valid Salary Jobs"
+          },
+          "meets_minimum_salary_sample": {
+            "type": "boolean",
+            "title": "Meets Minimum Salary Sample"
+          },
+          "average_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Salary Lpa"
+          },
+          "median_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Salary Lpa"
+          },
+          "remote_jobs": {
+            "type": "integer",
+            "title": "Remote Jobs"
+          },
+          "hybrid_jobs": {
+            "type": "integer",
+            "title": "Hybrid Jobs"
+          },
+          "onsite_jobs": {
+            "type": "integer",
+            "title": "Onsite Jobs"
+          },
+          "market_share_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Market Share Percentage"
+          },
+          "fresher_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fresher Percentage"
+          },
+          "early_career_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Early Career Percentage"
+          },
+          "salary_coverage_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Salary Coverage Percentage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "company_id",
+          "company_name",
+          "company_rank",
+          "total_jobs",
+          "role_categories",
+          "locations",
+          "fresher_jobs",
+          "early_career_jobs",
+          "unknown_experience_jobs",
+          "valid_salary_jobs",
+          "meets_minimum_salary_sample",
+          "average_salary_lpa",
+          "median_salary_lpa",
+          "remote_jobs",
+          "hybrid_jobs",
+          "onsite_jobs",
+          "market_share_percentage",
+          "fresher_percentage",
+          "early_career_percentage",
+          "salary_coverage_percentage"
+        ],
+        "title": "CompanyItem"
+      },
+      "CompanyLocationItem": {
+        "properties": {
+          "location_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Id"
+          },
+          "city_name": {
+            "type": "string",
+            "title": "City Name"
+          },
+          "location_rank": {
+            "type": "integer",
+            "title": "Location Rank"
+          },
+          "job_count": {
+            "type": "integer",
+            "title": "Job Count"
+          },
+          "fresher_jobs": {
+            "type": "integer",
+            "title": "Fresher Jobs"
+          },
+          "share_percentage": {
+            "type": "number",
+            "title": "Share Percentage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "location_id",
+          "city_name",
+          "location_rank",
+          "job_count",
+          "fresher_jobs",
+          "share_percentage"
+        ],
+        "title": "CompanyLocationItem"
+      },
+      "CompanyOverviewResponse": {
+        "properties": {
+          "total_jobs": {
+            "type": "integer",
+            "title": "Total Jobs"
+          },
+          "total_company_labels": {
+            "type": "integer",
+            "title": "Total Company Labels"
+          },
+          "qualifying_company_labels": {
+            "type": "integer",
+            "title": "Qualifying Company Labels"
+          },
+          "qualifying_jobs": {
+            "type": "integer",
+            "title": "Qualifying Jobs"
+          },
+          "total_fresher_jobs": {
+            "type": "integer",
+            "title": "Total Fresher Jobs"
+          },
+          "search": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Search"
+          },
+          "sort_by": {
+            "type": "string",
+            "title": "Sort By"
+          },
+          "min_jobs": {
+            "type": "integer",
+            "title": "Min Jobs"
+          },
+          "min_salary_samples": {
+            "type": "integer",
+            "title": "Min Salary Samples"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          },
+          "total_pages": {
+            "type": "integer",
+            "title": "Total Pages"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          },
+          "companies": {
+            "items": {
+              "$ref": "#/components/schemas/CompanyItem"
+            },
+            "type": "array",
+            "title": "Companies"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_jobs",
+          "total_company_labels",
+          "qualifying_company_labels",
+          "qualifying_jobs",
+          "total_fresher_jobs",
+          "search",
+          "sort_by",
+          "min_jobs",
+          "min_salary_samples",
+          "page",
+          "page_size",
+          "total_pages",
+          "has_more",
+          "companies"
+        ],
+        "title": "CompanyOverviewResponse"
+      },
+      "CompanyProfileResponse": {
+        "properties": {
+          "company_id": {
+            "type": "integer",
+            "title": "Company Id"
+          },
+          "company_name": {
+            "type": "string",
+            "title": "Company Name"
+          },
+          "total_jobs": {
+            "type": "integer",
+            "title": "Total Jobs"
+          },
+          "role_categories": {
+            "type": "integer",
+            "title": "Role Categories"
+          },
+          "locations": {
+            "type": "integer",
+            "title": "Locations"
+          },
+          "fresher_jobs": {
+            "type": "integer",
+            "title": "Fresher Jobs"
+          },
+          "early_career_jobs": {
+            "type": "integer",
+            "title": "Early Career Jobs"
+          },
+          "fresher_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fresher Percentage"
+          },
+          "valid_salary_jobs": {
+            "type": "integer",
+            "title": "Valid Salary Jobs"
+          },
+          "salary_coverage_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Salary Coverage Percentage"
+          },
+          "min_salary_samples": {
+            "type": "integer",
+            "title": "Min Salary Samples"
+          },
+          "meets_minimum_salary_sample": {
+            "type": "boolean",
+            "title": "Meets Minimum Salary Sample"
+          },
+          "average_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Salary Lpa"
+          },
+          "median_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Salary Lpa"
+          },
+          "remote_jobs": {
+            "type": "integer",
+            "title": "Remote Jobs"
+          },
+          "hybrid_jobs": {
+            "type": "integer",
+            "title": "Hybrid Jobs"
+          },
+          "onsite_jobs": {
+            "type": "integer",
+            "title": "Onsite Jobs"
+          },
+          "jobs_with_recorded_skills": {
+            "type": "integer",
+            "title": "Jobs With Recorded Skills"
+          },
+          "unique_skill_labels": {
+            "type": "integer",
+            "title": "Unique Skill Labels"
+          },
+          "skill_coverage_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Skill Coverage Percentage"
+          },
+          "roles": {
+            "items": {
+              "$ref": "#/components/schemas/CompanyRoleItem"
+            },
+            "type": "array",
+            "title": "Roles"
+          },
+          "location_items": {
+            "items": {
+              "$ref": "#/components/schemas/CompanyLocationItem"
+            },
+            "type": "array",
+            "title": "Location Items"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/CompanySkillItem"
+            },
+            "type": "array",
+            "title": "Skills"
+          }
+        },
+        "type": "object",
+        "required": [
+          "company_id",
+          "company_name",
+          "total_jobs",
+          "role_categories",
+          "locations",
+          "fresher_jobs",
+          "early_career_jobs",
+          "fresher_percentage",
+          "valid_salary_jobs",
+          "salary_coverage_percentage",
+          "min_salary_samples",
+          "meets_minimum_salary_sample",
+          "average_salary_lpa",
+          "median_salary_lpa",
+          "remote_jobs",
+          "hybrid_jobs",
+          "onsite_jobs",
+          "jobs_with_recorded_skills",
+          "unique_skill_labels",
+          "skill_coverage_percentage",
+          "roles",
+          "location_items",
+          "skills"
+        ],
+        "title": "CompanyProfileResponse"
+      },
+      "CompanyRoleItem": {
+        "properties": {
+          "role_id": {
+            "type": "integer",
+            "title": "Role Id"
+          },
+          "role_name": {
+            "type": "string",
+            "title": "Role Name"
+          },
+          "role_rank": {
+            "type": "integer",
+            "title": "Role Rank"
+          },
+          "job_count": {
+            "type": "integer",
+            "title": "Job Count"
+          },
+          "fresher_jobs": {
+            "type": "integer",
+            "title": "Fresher Jobs"
+          },
+          "share_percentage": {
+            "type": "number",
+            "title": "Share Percentage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role_id",
+          "role_name",
+          "role_rank",
+          "job_count",
+          "fresher_jobs",
+          "share_percentage"
+        ],
+        "title": "CompanyRoleItem"
+      },
+      "CompanySkillItem": {
+        "properties": {
+          "skill_id": {
+            "type": "integer",
+            "title": "Skill Id"
+          },
+          "skill_name": {
+            "type": "string",
+            "title": "Skill Name"
+          },
+          "skill_rank": {
+            "type": "integer",
+            "title": "Skill Rank"
+          },
+          "jobs_requiring_skill": {
+            "type": "integer",
+            "title": "Jobs Requiring Skill"
+          },
+          "fresher_jobs": {
+            "type": "integer",
+            "title": "Fresher Jobs"
+          },
+          "demand_percentage": {
+            "type": "number",
+            "title": "Demand Percentage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "skill_id",
+          "skill_name",
+          "skill_rank",
+          "jobs_requiring_skill",
+          "fresher_jobs",
+          "demand_percentage"
+        ],
+        "title": "CompanySkillItem"
+      },
+      "DashboardOverview": {
+        "properties": {
+          "total_jobs": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Total Jobs"
+          },
+          "company_labels": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Company Labels"
+          },
+          "role_categories": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Role Categories"
+          },
+          "locations": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Locations"
+          },
+          "fresher_jobs": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Fresher Jobs"
+          },
+          "early_career_jobs": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Early Career Jobs"
+          },
+          "unknown_experience_jobs": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Unknown Experience Jobs"
+          },
+          "valid_salary_jobs": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Valid Salary Jobs"
+          },
+          "average_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Salary Lpa"
+          },
+          "median_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Salary Lpa"
+          },
+          "remote_jobs": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Remote Jobs"
+          },
+          "hybrid_jobs": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Hybrid Jobs"
+          },
+          "onsite_jobs": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Onsite Jobs"
+          },
+          "fresher_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fresher Percentage"
+          },
+          "early_career_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Early Career Percentage"
+          },
+          "valid_salary_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid Salary Percentage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_jobs",
+          "company_labels",
+          "role_categories",
+          "locations",
+          "fresher_jobs",
+          "early_career_jobs",
+          "unknown_experience_jobs",
+          "valid_salary_jobs",
+          "average_salary_lpa",
+          "median_salary_lpa",
+          "remote_jobs",
+          "hybrid_jobs",
+          "onsite_jobs",
+          "fresher_percentage",
+          "early_career_percentage",
+          "valid_salary_percentage"
+        ],
+        "title": "DashboardOverview"
+      },
+      "FilterOptions": {
+        "properties": {
+          "roles": {
+            "items": {
+              "$ref": "#/components/schemas/IdOption"
+            },
+            "type": "array",
+            "title": "Roles"
+          },
+          "locations": {
+            "items": {
+              "$ref": "#/components/schemas/IdOption"
+            },
+            "type": "array",
+            "title": "Locations"
+          },
+          "work_modes": {
+            "items": {
+              "$ref": "#/components/schemas/TextOption"
+            },
+            "type": "array",
+            "title": "Work Modes"
+          },
+          "career_stages": {
+            "items": {
+              "$ref": "#/components/schemas/TextOption"
+            },
+            "type": "array",
+            "title": "Career Stages"
+          },
+          "salary": {
+            "$ref": "#/components/schemas/SalaryBounds"
+          },
+          "snapshot_start": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot Start"
+          },
+          "snapshot_end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot End"
+          }
+        },
+        "type": "object",
+        "required": [
+          "roles",
+          "locations",
+          "work_modes",
+          "career_stages",
+          "salary",
+          "snapshot_start",
+          "snapshot_end"
+        ],
+        "title": "FilterOptions"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "IdOption": {
+        "properties": {
+          "value": {
+            "type": "integer",
+            "exclusiveMinimum": 0.0,
+            "title": "Value"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "job_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Job Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "label",
+          "job_count"
+        ],
+        "title": "IdOption"
+      },
+      "JobDetailResponse": {
+        "properties": {
+          "job_id": {
+            "type": "integer",
+            "title": "Job Id"
+          },
+          "job_title": {
+            "type": "string",
+            "title": "Job Title"
+          },
+          "company_id": {
+            "type": "integer",
+            "title": "Company Id"
+          },
+          "company_name": {
+            "type": "string",
+            "title": "Company Name"
+          },
+          "role_id": {
+            "type": "integer",
+            "title": "Role Id"
+          },
+          "role_name": {
+            "type": "string",
+            "title": "Role Name"
+          },
+          "location_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Id"
+          },
+          "city_name": {
+            "type": "string",
+            "title": "City Name"
+          },
+          "work_mode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Work Mode"
+          },
+          "experience_known": {
+            "type": "boolean",
+            "title": "Experience Known"
+          },
+          "experience_min_yrs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Experience Min Yrs"
+          },
+          "experience_max_yrs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Experience Max Yrs"
+          },
+          "is_fresher_friendly": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Fresher Friendly"
+          },
+          "is_early_career": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Early Career"
+          },
+          "salary_valid": {
+            "type": "boolean",
+            "title": "Salary Valid"
+          },
+          "salary_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Salary Status"
+          },
+          "salary_min_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Salary Min Lpa"
+          },
+          "salary_max_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Salary Max Lpa"
+          },
+          "salary_midpoint_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Salary Midpoint Lpa"
+          },
+          "scraped_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scraped At"
+          },
+          "recorded_skill_count": {
+            "type": "integer",
+            "title": "Recorded Skill Count"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/JobSkillItem"
+            },
+            "type": "array",
+            "title": "Skills"
+          },
+          "job_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Description"
+          },
+          "job_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Job Url"
+          },
+          "experience_raw": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Experience Raw"
+          },
+          "salary_raw": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Salary Raw"
+          },
+          "posted_date_raw": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Posted Date Raw"
+          },
+          "data_source": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Source"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "job_title",
+          "company_id",
+          "company_name",
+          "role_id",
+          "role_name",
+          "location_id",
+          "city_name",
+          "work_mode",
+          "experience_known",
+          "experience_min_yrs",
+          "experience_max_yrs",
+          "is_fresher_friendly",
+          "is_early_career",
+          "salary_valid",
+          "salary_status",
+          "salary_min_lpa",
+          "salary_max_lpa",
+          "salary_midpoint_lpa",
+          "scraped_at",
+          "recorded_skill_count",
+          "skills",
+          "job_description",
+          "job_url",
+          "experience_raw",
+          "salary_raw",
+          "posted_date_raw",
+          "data_source"
+        ],
+        "title": "JobDetailResponse"
+      },
+      "JobExplorerResponse": {
+        "properties": {
+          "total_jobs": {
+            "type": "integer",
+            "title": "Total Jobs"
+          },
+          "fresher_jobs": {
+            "type": "integer",
+            "title": "Fresher Jobs"
+          },
+          "valid_salary_jobs": {
+            "type": "integer",
+            "title": "Valid Salary Jobs"
+          },
+          "search": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Search"
+          },
+          "sort_by": {
+            "type": "string",
+            "title": "Sort By"
+          },
+          "valid_salary_only": {
+            "type": "boolean",
+            "title": "Valid Salary Only"
+          },
+          "page": {
+            "type": "integer",
+            "title": "Page"
+          },
+          "page_size": {
+            "type": "integer",
+            "title": "Page Size"
+          },
+          "total_pages": {
+            "type": "integer",
+            "title": "Total Pages"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          },
+          "jobs": {
+            "items": {
+              "$ref": "#/components/schemas/JobListItem"
+            },
+            "type": "array",
+            "title": "Jobs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_jobs",
+          "fresher_jobs",
+          "valid_salary_jobs",
+          "search",
+          "sort_by",
+          "valid_salary_only",
+          "page",
+          "page_size",
+          "total_pages",
+          "has_more",
+          "jobs"
+        ],
+        "title": "JobExplorerResponse"
+      },
+      "JobListItem": {
+        "properties": {
+          "job_id": {
+            "type": "integer",
+            "title": "Job Id"
+          },
+          "job_title": {
+            "type": "string",
+            "title": "Job Title"
+          },
+          "company_id": {
+            "type": "integer",
+            "title": "Company Id"
+          },
+          "company_name": {
+            "type": "string",
+            "title": "Company Name"
+          },
+          "role_id": {
+            "type": "integer",
+            "title": "Role Id"
+          },
+          "role_name": {
+            "type": "string",
+            "title": "Role Name"
+          },
+          "location_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Id"
+          },
+          "city_name": {
+            "type": "string",
+            "title": "City Name"
+          },
+          "work_mode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Work Mode"
+          },
+          "experience_known": {
+            "type": "boolean",
+            "title": "Experience Known"
+          },
+          "experience_min_yrs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Experience Min Yrs"
+          },
+          "experience_max_yrs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Experience Max Yrs"
+          },
+          "is_fresher_friendly": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Fresher Friendly"
+          },
+          "is_early_career": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Early Career"
+          },
+          "salary_valid": {
+            "type": "boolean",
+            "title": "Salary Valid"
+          },
+          "salary_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Salary Status"
+          },
+          "salary_min_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Salary Min Lpa"
+          },
+          "salary_max_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Salary Max Lpa"
+          },
+          "salary_midpoint_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Salary Midpoint Lpa"
+          },
+          "scraped_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Scraped At"
+          },
+          "recorded_skill_count": {
+            "type": "integer",
+            "title": "Recorded Skill Count"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/JobSkillItem"
+            },
+            "type": "array",
+            "title": "Skills"
+          }
+        },
+        "type": "object",
+        "required": [
+          "job_id",
+          "job_title",
+          "company_id",
+          "company_name",
+          "role_id",
+          "role_name",
+          "location_id",
+          "city_name",
+          "work_mode",
+          "experience_known",
+          "experience_min_yrs",
+          "experience_max_yrs",
+          "is_fresher_friendly",
+          "is_early_career",
+          "salary_valid",
+          "salary_status",
+          "salary_min_lpa",
+          "salary_max_lpa",
+          "salary_midpoint_lpa",
+          "scraped_at",
+          "recorded_skill_count",
+          "skills"
+        ],
+        "title": "JobListItem"
+      },
+      "JobSkillItem": {
+        "properties": {
+          "skill_id": {
+            "type": "integer",
+            "title": "Skill Id"
+          },
+          "skill_name": {
+            "type": "string",
+            "title": "Skill Name"
+          }
+        },
+        "type": "object",
+        "required": [
+          "skill_id",
+          "skill_name"
+        ],
+        "title": "JobSkillItem"
+      },
+      "LocationBreakdownResponse": {
+        "properties": {
+          "total_jobs": {
+            "type": "integer",
+            "title": "Total Jobs"
+          },
+          "total_groups": {
+            "type": "integer",
+            "title": "Total Groups"
+          },
+          "qualifying_groups": {
+            "type": "integer",
+            "title": "Qualifying Groups"
+          },
+          "qualifying_jobs": {
+            "type": "integer",
+            "title": "Qualifying Jobs"
+          },
+          "top_n": {
+            "type": "integer",
+            "title": "Top N"
+          },
+          "min_jobs": {
+            "type": "integer",
+            "title": "Min Jobs"
+          },
+          "role_items": {
+            "items": {
+              "$ref": "#/components/schemas/LocationRoleItem"
+            },
+            "type": "array",
+            "title": "Role Items"
+          },
+          "skill_items": {
+            "items": {
+              "$ref": "#/components/schemas/LocationSkillItem"
+            },
+            "type": "array",
+            "title": "Skill Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_jobs",
+          "total_groups",
+          "qualifying_groups",
+          "qualifying_jobs",
+          "top_n",
+          "min_jobs",
+          "role_items",
+          "skill_items"
+        ],
+        "title": "LocationBreakdownResponse"
+      },
+      "LocationItem": {
+        "properties": {
+          "location_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Id"
+          },
+          "city_name": {
+            "type": "string",
+            "title": "City Name"
+          },
+          "is_remote_label": {
+            "type": "boolean",
+            "title": "Is Remote Label"
+          },
+          "location_rank": {
+            "type": "integer",
+            "title": "Location Rank"
+          },
+          "total_jobs": {
+            "type": "integer",
+            "title": "Total Jobs"
+          },
+          "company_labels": {
+            "type": "integer",
+            "title": "Company Labels"
+          },
+          "role_categories": {
+            "type": "integer",
+            "title": "Role Categories"
+          },
+          "fresher_jobs": {
+            "type": "integer",
+            "title": "Fresher Jobs"
+          },
+          "early_career_jobs": {
+            "type": "integer",
+            "title": "Early Career Jobs"
+          },
+          "unknown_experience_jobs": {
+            "type": "integer",
+            "title": "Unknown Experience Jobs"
+          },
+          "valid_salary_jobs": {
+            "type": "integer",
+            "title": "Valid Salary Jobs"
+          },
+          "remote_jobs": {
+            "type": "integer",
+            "title": "Remote Jobs"
+          },
+          "hybrid_jobs": {
+            "type": "integer",
+            "title": "Hybrid Jobs"
+          },
+          "onsite_jobs": {
+            "type": "integer",
+            "title": "Onsite Jobs"
+          },
+          "market_share_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Market Share Percentage"
+          },
+          "fresher_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fresher Percentage"
+          },
+          "fresher_market_share_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fresher Market Share Percentage"
+          },
+          "early_career_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Early Career Percentage"
+          },
+          "salary_coverage_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Salary Coverage Percentage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "location_id",
+          "city_name",
+          "is_remote_label",
+          "location_rank",
+          "total_jobs",
+          "company_labels",
+          "role_categories",
+          "fresher_jobs",
+          "early_career_jobs",
+          "unknown_experience_jobs",
+          "valid_salary_jobs",
+          "remote_jobs",
+          "hybrid_jobs",
+          "onsite_jobs",
+          "market_share_percentage",
+          "fresher_percentage",
+          "fresher_market_share_percentage",
+          "early_career_percentage",
+          "salary_coverage_percentage"
+        ],
+        "title": "LocationItem"
+      },
+      "LocationOverviewResponse": {
+        "properties": {
+          "total_jobs": {
+            "type": "integer",
+            "title": "Total Jobs"
+          },
+          "total_location_labels": {
+            "type": "integer",
+            "title": "Total Location Labels"
+          },
+          "total_groups": {
+            "type": "integer",
+            "title": "Total Groups"
+          },
+          "qualifying_groups": {
+            "type": "integer",
+            "title": "Qualifying Groups"
+          },
+          "total_fresher_jobs": {
+            "type": "integer",
+            "title": "Total Fresher Jobs"
+          },
+          "total_remote_jobs": {
+            "type": "integer",
+            "title": "Total Remote Jobs"
+          },
+          "remote_location_label_jobs": {
+            "type": "integer",
+            "title": "Remote Location Label Jobs"
+          },
+          "sort_by": {
+            "type": "string",
+            "title": "Sort By"
+          },
+          "min_jobs": {
+            "type": "integer",
+            "title": "Min Jobs"
+          },
+          "locations": {
+            "items": {
+              "$ref": "#/components/schemas/LocationItem"
+            },
+            "type": "array",
+            "title": "Locations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_jobs",
+          "total_location_labels",
+          "total_groups",
+          "qualifying_groups",
+          "total_fresher_jobs",
+          "total_remote_jobs",
+          "remote_location_label_jobs",
+          "sort_by",
+          "min_jobs",
+          "locations"
+        ],
+        "title": "LocationOverviewResponse"
+      },
+      "LocationRoleItem": {
+        "properties": {
+          "location_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Id"
+          },
+          "city_name": {
+            "type": "string",
+            "title": "City Name"
+          },
+          "role_id": {
+            "type": "integer",
+            "title": "Role Id"
+          },
+          "role_name": {
+            "type": "string",
+            "title": "Role Name"
+          },
+          "role_rank": {
+            "type": "integer",
+            "title": "Role Rank"
+          },
+          "location_total_jobs": {
+            "type": "integer",
+            "title": "Location Total Jobs"
+          },
+          "role_jobs": {
+            "type": "integer",
+            "title": "Role Jobs"
+          },
+          "fresher_jobs": {
+            "type": "integer",
+            "title": "Fresher Jobs"
+          },
+          "role_share_percentage": {
+            "type": "number",
+            "title": "Role Share Percentage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "location_id",
+          "city_name",
+          "role_id",
+          "role_name",
+          "role_rank",
+          "location_total_jobs",
+          "role_jobs",
+          "fresher_jobs",
+          "role_share_percentage"
+        ],
+        "title": "LocationRoleItem"
+      },
+      "LocationSkillItem": {
+        "properties": {
+          "location_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Id"
+          },
+          "city_name": {
+            "type": "string",
+            "title": "City Name"
+          },
+          "skill_id": {
+            "type": "integer",
+            "title": "Skill Id"
+          },
+          "skill_name": {
+            "type": "string",
+            "title": "Skill Name"
+          },
+          "skill_rank": {
+            "type": "integer",
+            "title": "Skill Rank"
+          },
+          "location_total_jobs": {
+            "type": "integer",
+            "title": "Location Total Jobs"
+          },
+          "jobs_requiring_skill": {
+            "type": "integer",
+            "title": "Jobs Requiring Skill"
+          },
+          "fresher_jobs": {
+            "type": "integer",
+            "title": "Fresher Jobs"
+          },
+          "demand_percentage": {
+            "type": "number",
+            "title": "Demand Percentage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "location_id",
+          "city_name",
+          "skill_id",
+          "skill_name",
+          "skill_rank",
+          "location_total_jobs",
+          "jobs_requiring_skill",
+          "fresher_jobs",
+          "demand_percentage"
+        ],
+        "title": "LocationSkillItem"
+      },
+      "MatchBandItem": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "job_count": {
+            "type": "integer",
+            "title": "Job Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "job_count"
+        ],
+        "title": "MatchBandItem"
+      },
+      "ReportCatalogItem": {
+        "properties": {
+          "report_type": {
+            "type": "string",
+            "enum": [
+              "jobs",
+              "roles",
+              "skills",
+              "locations",
+              "companies",
+              "salary",
+              "insights"
+            ],
+            "title": "Report Type"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "file_format": {
+            "type": "string",
+            "title": "File Format",
+            "default": "CSV"
+          }
+        },
+        "type": "object",
+        "required": [
+          "report_type",
+          "title",
+          "description"
+        ],
+        "title": "ReportCatalogItem"
+      },
+      "ReportCatalogResponse": {
+        "properties": {
+          "total_reports": {
+            "type": "integer",
+            "title": "Total Reports"
+          },
+          "reports": {
+            "items": {
+              "$ref": "#/components/schemas/ReportCatalogItem"
+            },
+            "type": "array",
+            "title": "Reports"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_reports",
+          "reports"
+        ],
+        "title": "ReportCatalogResponse"
+      },
+      "RoleOverviewResponse": {
+        "properties": {
+          "total_jobs": {
+            "type": "integer",
+            "title": "Total Jobs"
+          },
+          "total_roles": {
+            "type": "integer",
+            "title": "Total Roles"
+          },
+          "roles": {
+            "items": {
+              "$ref": "#/components/schemas/RoleSummary"
+            },
+            "type": "array",
+            "title": "Roles"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_jobs",
+          "total_roles",
+          "roles"
+        ],
+        "title": "RoleOverviewResponse"
+      },
+      "RolePair": {
+        "properties": {
+          "role_id": {
+            "type": "integer",
+            "title": "Role Id"
+          },
+          "role_name": {
+            "type": "string",
+            "title": "Role Name"
+          },
+          "pair_rank": {
+            "type": "integer",
+            "title": "Pair Rank"
+          },
+          "skill_one_id": {
+            "type": "integer",
+            "title": "Skill One Id"
+          },
+          "skill_two_id": {
+            "type": "integer",
+            "title": "Skill Two Id"
+          },
+          "skill_one": {
+            "type": "string",
+            "title": "Skill One"
+          },
+          "skill_two": {
+            "type": "string",
+            "title": "Skill Two"
+          },
+          "pair_jobs": {
+            "type": "integer",
+            "title": "Pair Jobs"
+          },
+          "support_percentage": {
+            "type": "number",
+            "title": "Support Percentage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role_id",
+          "role_name",
+          "pair_rank",
+          "skill_one_id",
+          "skill_two_id",
+          "skill_one",
+          "skill_two",
+          "pair_jobs",
+          "support_percentage"
+        ],
+        "title": "RolePair"
+      },
+      "RolePairResponse": {
+        "properties": {
+          "total_jobs": {
+            "type": "integer",
+            "title": "Total Jobs"
+          },
+          "total_roles": {
+            "type": "integer",
+            "title": "Total Roles"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "dynamic"
+            ],
+            "title": "Source"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RolePair"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_jobs",
+          "total_roles",
+          "source",
+          "items"
+        ],
+        "title": "RolePairResponse"
+      },
+      "RoleSkill": {
+        "properties": {
+          "role_id": {
+            "type": "integer",
+            "title": "Role Id"
+          },
+          "role_name": {
+            "type": "string",
+            "title": "Role Name"
+          },
+          "skill_id": {
+            "type": "integer",
+            "title": "Skill Id"
+          },
+          "skill_name": {
+            "type": "string",
+            "title": "Skill Name"
+          },
+          "skill_rank": {
+            "type": "integer",
+            "title": "Skill Rank"
+          },
+          "jobs_requiring_skill": {
+            "type": "integer",
+            "title": "Jobs Requiring Skill"
+          },
+          "demand_percentage": {
+            "type": "number",
+            "title": "Demand Percentage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role_id",
+          "role_name",
+          "skill_id",
+          "skill_name",
+          "skill_rank",
+          "jobs_requiring_skill",
+          "demand_percentage"
+        ],
+        "title": "RoleSkill"
+      },
+      "RoleSummary": {
+        "properties": {
+          "role_id": {
+            "type": "integer",
+            "title": "Role Id"
+          },
+          "role_name": {
+            "type": "string",
+            "title": "Role Name"
+          },
+          "total_jobs": {
+            "type": "integer",
+            "title": "Total Jobs"
+          },
+          "company_labels": {
+            "type": "integer",
+            "title": "Company Labels"
+          },
+          "locations": {
+            "type": "integer",
+            "title": "Locations"
+          },
+          "fresher_jobs": {
+            "type": "integer",
+            "title": "Fresher Jobs"
+          },
+          "early_career_jobs": {
+            "type": "integer",
+            "title": "Early Career Jobs"
+          },
+          "unknown_experience_jobs": {
+            "type": "integer",
+            "title": "Unknown Experience Jobs"
+          },
+          "valid_salary_jobs": {
+            "type": "integer",
+            "title": "Valid Salary Jobs"
+          },
+          "average_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Salary Lpa"
+          },
+          "median_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Salary Lpa"
+          },
+          "remote_jobs": {
+            "type": "integer",
+            "title": "Remote Jobs"
+          },
+          "hybrid_jobs": {
+            "type": "integer",
+            "title": "Hybrid Jobs"
+          },
+          "onsite_jobs": {
+            "type": "integer",
+            "title": "Onsite Jobs"
+          },
+          "market_share_percentage": {
+            "type": "number",
+            "title": "Market Share Percentage"
+          },
+          "fresher_percentage": {
+            "type": "number",
+            "title": "Fresher Percentage"
+          },
+          "early_career_percentage": {
+            "type": "number",
+            "title": "Early Career Percentage"
+          },
+          "salary_coverage_percentage": {
+            "type": "number",
+            "title": "Salary Coverage Percentage"
+          },
+          "demand_rank": {
+            "type": "integer",
+            "title": "Demand Rank"
+          }
+        },
+        "type": "object",
+        "required": [
+          "role_id",
+          "role_name",
+          "total_jobs",
+          "company_labels",
+          "locations",
+          "fresher_jobs",
+          "early_career_jobs",
+          "unknown_experience_jobs",
+          "valid_salary_jobs",
+          "average_salary_lpa",
+          "median_salary_lpa",
+          "remote_jobs",
+          "hybrid_jobs",
+          "onsite_jobs",
+          "market_share_percentage",
+          "fresher_percentage",
+          "early_career_percentage",
+          "salary_coverage_percentage",
+          "demand_rank"
+        ],
+        "title": "RoleSummary"
+      },
+      "SalaryBandItem": {
+        "properties": {
+          "band_id": {
+            "type": "integer",
+            "title": "Band Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "minimum_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum Lpa"
+          },
+          "maximum_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maximum Lpa"
+          },
+          "job_count": {
+            "type": "integer",
+            "title": "Job Count"
+          },
+          "percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percentage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "band_id",
+          "label",
+          "minimum_lpa",
+          "maximum_lpa",
+          "job_count",
+          "percentage"
+        ],
+        "title": "SalaryBandItem"
+      },
+      "SalaryBounds": {
+        "properties": {
+          "minimum_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum Lpa"
+          },
+          "maximum_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maximum Lpa"
+          },
+          "valid_salary_jobs": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Valid Salary Jobs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "minimum_lpa",
+          "maximum_lpa",
+          "valid_salary_jobs"
+        ],
+        "title": "SalaryBounds"
+      },
+      "SalaryComparisonItem": {
+        "properties": {
+          "group_key": {
+            "type": "string",
+            "title": "Group Key"
+          },
+          "group_label": {
+            "type": "string",
+            "title": "Group Label"
+          },
+          "total_jobs": {
+            "type": "integer",
+            "title": "Total Jobs"
+          },
+          "valid_salary_jobs": {
+            "type": "integer",
+            "title": "Valid Salary Jobs"
+          },
+          "salary_coverage_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Salary Coverage Percentage"
+          },
+          "meets_minimum_sample": {
+            "type": "boolean",
+            "title": "Meets Minimum Sample"
+          },
+          "average_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Salary Lpa"
+          },
+          "median_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Salary Lpa"
+          },
+          "minimum_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum Salary Lpa"
+          },
+          "maximum_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maximum Salary Lpa"
+          },
+          "q1_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Q1 Salary Lpa"
+          },
+          "q3_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Q3 Salary Lpa"
+          }
+        },
+        "type": "object",
+        "required": [
+          "group_key",
+          "group_label",
+          "total_jobs",
+          "valid_salary_jobs",
+          "salary_coverage_percentage",
+          "meets_minimum_sample",
+          "average_salary_lpa",
+          "median_salary_lpa",
+          "minimum_salary_lpa",
+          "maximum_salary_lpa",
+          "q1_salary_lpa",
+          "q3_salary_lpa"
+        ],
+        "title": "SalaryComparisonItem"
+      },
+      "SalaryComparisonResponse": {
+        "properties": {
+          "total_jobs": {
+            "type": "integer",
+            "title": "Total Jobs"
+          },
+          "total_groups": {
+            "type": "integer",
+            "title": "Total Groups"
+          },
+          "groups_meeting_minimum_sample": {
+            "type": "integer",
+            "title": "Groups Meeting Minimum Sample"
+          },
+          "group_by": {
+            "type": "string",
+            "title": "Group By"
+          },
+          "sort_by": {
+            "type": "string",
+            "title": "Sort By"
+          },
+          "min_salary_samples": {
+            "type": "integer",
+            "title": "Min Salary Samples"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SalaryComparisonItem"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_jobs",
+          "total_groups",
+          "groups_meeting_minimum_sample",
+          "group_by",
+          "sort_by",
+          "min_salary_samples",
+          "items"
+        ],
+        "title": "SalaryComparisonResponse"
+      },
+      "SalaryOverviewResponse": {
+        "properties": {
+          "total_jobs": {
+            "type": "integer",
+            "title": "Total Jobs"
+          },
+          "valid_salary_jobs": {
+            "type": "integer",
+            "title": "Valid Salary Jobs"
+          },
+          "jobs_without_valid_salary": {
+            "type": "integer",
+            "title": "Jobs Without Valid Salary"
+          },
+          "salary_coverage_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Salary Coverage Percentage"
+          },
+          "average_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Salary Lpa"
+          },
+          "median_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Median Salary Lpa"
+          },
+          "minimum_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum Salary Lpa"
+          },
+          "maximum_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maximum Salary Lpa"
+          },
+          "salary_status_distribution": {
+            "items": {
+              "$ref": "#/components/schemas/SalaryStatusItem"
+            },
+            "type": "array",
+            "title": "Salary Status Distribution"
+          },
+          "salary_band_distribution": {
+            "items": {
+              "$ref": "#/components/schemas/SalaryBandItem"
+            },
+            "type": "array",
+            "title": "Salary Band Distribution"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_jobs",
+          "valid_salary_jobs",
+          "jobs_without_valid_salary",
+          "salary_coverage_percentage",
+          "average_salary_lpa",
+          "median_salary_lpa",
+          "minimum_salary_lpa",
+          "maximum_salary_lpa",
+          "salary_status_distribution",
+          "salary_band_distribution"
+        ],
+        "title": "SalaryOverviewResponse"
+      },
+      "SalaryStatusItem": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "job_count": {
+            "type": "integer",
+            "title": "Job Count"
+          },
+          "percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Percentage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "job_count",
+          "percentage"
+        ],
+        "title": "SalaryStatusItem"
+      },
+      "SearchOptions": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/IdOption"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "limit": {
+            "type": "integer",
+            "title": "Limit"
+          },
+          "offset": {
+            "type": "integer",
+            "title": "Offset"
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More"
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "limit",
+          "offset",
+          "has_more"
+        ],
+        "title": "SearchOptions"
+      },
+      "SkillDemand": {
+        "properties": {
+          "skill_id": {
+            "type": "integer",
+            "title": "Skill Id"
+          },
+          "skill_name": {
+            "type": "string",
+            "title": "Skill Name"
+          },
+          "skill_rank": {
+            "type": "integer",
+            "title": "Skill Rank"
+          },
+          "jobs_requiring_skill": {
+            "type": "integer",
+            "title": "Jobs Requiring Skill"
+          },
+          "demand_percentage": {
+            "type": "number",
+            "title": "Demand Percentage"
+          },
+          "fresher_jobs": {
+            "type": "integer",
+            "title": "Fresher Jobs"
+          },
+          "fresher_percentage": {
+            "type": "number",
+            "title": "Fresher Percentage"
+          },
+          "valid_salary_jobs": {
+            "type": "integer",
+            "title": "Valid Salary Jobs"
+          },
+          "salary_coverage_percentage": {
+            "type": "number",
+            "title": "Salary Coverage Percentage"
+          },
+          "average_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Salary Lpa"
+          }
+        },
+        "type": "object",
+        "required": [
+          "skill_id",
+          "skill_name",
+          "skill_rank",
+          "jobs_requiring_skill",
+          "demand_percentage",
+          "fresher_jobs",
+          "fresher_percentage",
+          "valid_salary_jobs",
+          "salary_coverage_percentage",
+          "average_salary_lpa"
+        ],
+        "title": "SkillDemand"
+      },
+      "SkillGapItem": {
+        "properties": {
+          "priority_rank": {
+            "type": "integer",
+            "title": "Priority Rank"
+          },
+          "skill_id": {
+            "type": "integer",
+            "title": "Skill Id"
+          },
+          "skill_name": {
+            "type": "string",
+            "title": "Skill Name"
+          },
+          "jobs_requiring_skill": {
+            "type": "integer",
+            "title": "Jobs Requiring Skill"
+          },
+          "demand_percentage": {
+            "type": "number",
+            "title": "Demand Percentage"
+          },
+          "affected_jobs_with_existing_match": {
+            "type": "integer",
+            "title": "Affected Jobs With Existing Match"
+          },
+          "newly_reaching_threshold_jobs": {
+            "type": "integer",
+            "title": "Newly Reaching Threshold Jobs"
+          },
+          "newly_full_match_jobs": {
+            "type": "integer",
+            "title": "Newly Full Match Jobs"
+          },
+          "potential_average_gain_pp": {
+            "type": "number",
+            "title": "Potential Average Gain Pp"
+          },
+          "potential_average_match_percentage": {
+            "type": "number",
+            "title": "Potential Average Match Percentage"
+          },
+          "potential_qualifying_jobs": {
+            "type": "integer",
+            "title": "Potential Qualifying Jobs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "priority_rank",
+          "skill_id",
+          "skill_name",
+          "jobs_requiring_skill",
+          "demand_percentage",
+          "affected_jobs_with_existing_match",
+          "newly_reaching_threshold_jobs",
+          "newly_full_match_jobs",
+          "potential_average_gain_pp",
+          "potential_average_match_percentage",
+          "potential_qualifying_jobs"
+        ],
+        "title": "SkillGapItem"
+      },
+      "SkillGapRequest": {
+        "properties": {
+          "role_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Role Id"
+          },
+          "location_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Location Id"
+          },
+          "company_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company Id"
+          },
+          "skill_id": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "exclusiveMinimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Skill Id"
+          },
+          "work_mode": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "On-site",
+                  "Remote",
+                  "Hybrid"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Work Mode"
+          },
+          "career_stage": {
+            "type": "string",
+            "enum": [
+              "all",
+              "fresher",
+              "early_career",
+              "experienced",
+              "unknown"
+            ],
+            "title": "Career Stage",
+            "default": "all"
+          },
+          "min_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Min Salary Lpa"
+          },
+          "max_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max Salary Lpa"
+          },
+          "selected_skill_ids": {
+            "items": {
+              "type": "integer",
+              "exclusiveMinimum": 0.0
+            },
+            "type": "array",
+            "maxItems": 50,
+            "minItems": 1,
+            "title": "Selected Skill Ids"
+          },
+          "min_match_percentage": {
+            "type": "number",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Min Match Percentage",
+            "default": 25
+          },
+          "top_n": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 1.0,
+            "title": "Top N",
+            "default": 20
+          },
+          "min_skill_jobs": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 1.0,
+            "title": "Min Skill Jobs",
+            "default": 1
+          },
+          "sort_by": {
+            "type": "string",
+            "enum": [
+              "demand",
+              "match_gain",
+              "threshold_gain"
+            ],
+            "title": "Sort By",
+            "default": "demand"
+          }
+        },
+        "type": "object",
+        "required": [
+          "selected_skill_ids"
+        ],
+        "title": "SkillGapRequest"
+      },
+      "SkillGapResponse": {
+        "properties": {
+          "total_jobs": {
+            "type": "integer",
+            "title": "Total Jobs"
+          },
+          "jobs_with_recorded_skills": {
+            "type": "integer",
+            "title": "Jobs With Recorded Skills"
+          },
+          "jobs_without_recorded_skills": {
+            "type": "integer",
+            "title": "Jobs Without Recorded Skills"
+          },
+          "jobs_with_any_match": {
+            "type": "integer",
+            "title": "Jobs With Any Match"
+          },
+          "current_qualifying_jobs": {
+            "type": "integer",
+            "title": "Current Qualifying Jobs"
+          },
+          "current_average_match_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current Average Match Percentage"
+          },
+          "target_match_percentage": {
+            "type": "number",
+            "title": "Target Match Percentage"
+          },
+          "qualifying_skill_labels": {
+            "type": "integer",
+            "title": "Qualifying Skill Labels"
+          },
+          "min_skill_jobs": {
+            "type": "integer",
+            "title": "Min Skill Jobs"
+          },
+          "sort_by": {
+            "type": "string",
+            "title": "Sort By"
+          },
+          "selected_skills": {
+            "items": {
+              "$ref": "#/components/schemas/CareerSkillItem"
+            },
+            "type": "array",
+            "title": "Selected Skills"
+          },
+          "recommendations": {
+            "items": {
+              "$ref": "#/components/schemas/SkillGapItem"
+            },
+            "type": "array",
+            "title": "Recommendations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_jobs",
+          "jobs_with_recorded_skills",
+          "jobs_without_recorded_skills",
+          "jobs_with_any_match",
+          "current_qualifying_jobs",
+          "current_average_match_percentage",
+          "target_match_percentage",
+          "qualifying_skill_labels",
+          "min_skill_jobs",
+          "sort_by",
+          "selected_skills",
+          "recommendations"
+        ],
+        "title": "SkillGapResponse"
+      },
+      "SkillOverviewResponse": {
+        "properties": {
+          "total_jobs": {
+            "type": "integer",
+            "title": "Total Jobs"
+          },
+          "jobs_with_skills": {
+            "type": "integer",
+            "title": "Jobs With Skills"
+          },
+          "unique_skills": {
+            "type": "integer",
+            "title": "Unique Skills"
+          },
+          "skill_relationships": {
+            "type": "integer",
+            "title": "Skill Relationships"
+          },
+          "skill_coverage_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Skill Coverage Percentage"
+          },
+          "average_skills_per_job": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Skills Per Job"
+          },
+          "skills": {
+            "items": {
+              "$ref": "#/components/schemas/SkillDemand"
+            },
+            "type": "array",
+            "title": "Skills"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_jobs",
+          "jobs_with_skills",
+          "unique_skills",
+          "skill_relationships",
+          "skill_coverage_percentage",
+          "average_skills_per_job",
+          "skills"
+        ],
+        "title": "SkillOverviewResponse"
+      },
+      "SkillPair": {
+        "properties": {
+          "skill_one_id": {
+            "type": "integer",
+            "title": "Skill One Id"
+          },
+          "skill_two_id": {
+            "type": "integer",
+            "title": "Skill Two Id"
+          },
+          "skill_one": {
+            "type": "string",
+            "title": "Skill One"
+          },
+          "skill_two": {
+            "type": "string",
+            "title": "Skill Two"
+          },
+          "pair_jobs": {
+            "type": "integer",
+            "title": "Pair Jobs"
+          },
+          "support_percentage": {
+            "type": "number",
+            "title": "Support Percentage"
+          },
+          "eligible_pair_jobs": {
+            "type": "integer",
+            "title": "Eligible Pair Jobs"
+          },
+          "association_support_percentage": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Association Support Percentage"
+          },
+          "confidence_one_to_two": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence One To Two"
+          },
+          "confidence_two_to_one": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidence Two To One"
+          },
+          "lift": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lift"
+          },
+          "salary_sample_size": {
+            "type": "integer",
+            "title": "Salary Sample Size"
+          },
+          "salary_coverage_percentage": {
+            "type": "number",
+            "title": "Salary Coverage Percentage"
+          },
+          "average_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Average Salary Lpa"
+          },
+          "minimum_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum Salary Lpa"
+          },
+          "maximum_salary_lpa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maximum Salary Lpa"
+          }
+        },
+        "type": "object",
+        "required": [
+          "skill_one_id",
+          "skill_two_id",
+          "skill_one",
+          "skill_two",
+          "pair_jobs",
+          "support_percentage",
+          "eligible_pair_jobs",
+          "association_support_percentage",
+          "confidence_one_to_two",
+          "confidence_two_to_one",
+          "lift",
+          "salary_sample_size",
+          "salary_coverage_percentage",
+          "average_salary_lpa",
+          "minimum_salary_lpa",
+          "maximum_salary_lpa"
+        ],
+        "title": "SkillPair"
+      },
+      "SkillPairResponse": {
+        "properties": {
+          "total_jobs": {
+            "type": "integer",
+            "title": "Total Jobs"
+          },
+          "jobs_with_recorded_skills": {
+            "type": "integer",
+            "title": "Jobs With Recorded Skills"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "summary",
+              "dynamic"
+            ],
+            "title": "Source"
+          },
+          "sort_by": {
+            "type": "string",
+            "title": "Sort By"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/SkillPair"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_jobs",
+          "jobs_with_recorded_skills",
+          "source",
+          "sort_by",
+          "items"
+        ],
+        "title": "SkillPairResponse"
+      },
+      "TextOption": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "job_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Job Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "label",
+          "job_count"
+        ],
+        "title": "TextOption"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
