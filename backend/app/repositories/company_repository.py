@@ -1,3 +1,4 @@
+from app.database.connection import ANALYTICS_BEGIN_SQL
 from math import ceil
 
 from sqlalchemy import text
@@ -401,7 +402,7 @@ def get_company_overview(
         try:
 
             connection.exec_driver_sql(
-                "START TRANSACTION READ ONLY"
+                ANALYTICS_BEGIN_SQL
             ).close()
 
             summary = dict(
@@ -811,7 +812,7 @@ def get_company_profile(
         try:
 
             connection.exec_driver_sql(
-                "START TRANSACTION READ ONLY"
+                ANALYTICS_BEGIN_SQL
             ).close()
 
             identity = connection.execute(

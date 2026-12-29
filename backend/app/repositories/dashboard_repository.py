@@ -2,6 +2,7 @@
 WorkIndex
 Dynamic Dashboard Analytics Repository
 """
+from app.database.connection import ANALYTICS_BEGIN_SQL
 
 from typing import Any
 
@@ -172,7 +173,7 @@ def execute_dashboard_query(
         try:
 
             connection.exec_driver_sql(
-                "START TRANSACTION READ ONLY"
+                ANALYTICS_BEGIN_SQL
             ).close()
 
             result = connection.execute(

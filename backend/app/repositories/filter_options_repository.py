@@ -2,6 +2,7 @@
 WorkIndex
 Dynamic Filter Options Repository
 """
+from app.database.connection import ANALYTICS_BEGIN_SQL
 
 from sqlalchemy import text
 
@@ -34,7 +35,7 @@ def get_filter_options():
         try:
 
             connection.exec_driver_sql(
-                "START TRANSACTION READ ONLY"
+                ANALYTICS_BEGIN_SQL
             ).close()
 
             roles = fetch_rows(
@@ -328,7 +329,7 @@ def search_options(
         try:
 
             connection.exec_driver_sql(
-                "START TRANSACTION READ ONLY"
+                ANALYTICS_BEGIN_SQL
             ).close()
 
             rows = fetch_rows(

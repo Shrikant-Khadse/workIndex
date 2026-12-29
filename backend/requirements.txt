@@ -33,3 +33,4 @@ ipykernel
 # Testing
 pytest
 httpx
+certifi

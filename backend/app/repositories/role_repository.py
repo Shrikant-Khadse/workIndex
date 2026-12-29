@@ -2,6 +2,7 @@
 WorkIndex
 Dynamic Role Intelligence Repository
 """
+from app.database.connection import ANALYTICS_BEGIN_SQL
 
 from sqlalchemy import text
 
@@ -29,7 +30,7 @@ def execute_read_query(query, params):
         try:
 
             connection.exec_driver_sql(
-                "START TRANSACTION READ ONLY"
+                ANALYTICS_BEGIN_SQL
             ).close()
 
             result = connection.execute(

@@ -1,3 +1,4 @@
+from app.database.connection import ANALYTICS_BEGIN_SQL
 from sqlalchemy import text
 
 from app.database.connection import engine
@@ -166,7 +167,7 @@ def get_salary_overview(filters: JobFilters):
 
         try:
             connection.exec_driver_sql(
-                "START TRANSACTION READ ONLY"
+                ANALYTICS_BEGIN_SQL
             ).close()
 
             overview = dict(
@@ -454,7 +455,7 @@ def get_salary_comparison(
 
         try:
             connection.exec_driver_sql(
-                "START TRANSACTION READ ONLY"
+                ANALYTICS_BEGIN_SQL
             ).close()
 
             rows = [

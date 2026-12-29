@@ -1,3 +1,4 @@
+from app.database.connection import ANALYTICS_BEGIN_SQL
 import csv
 import io
 
@@ -490,7 +491,7 @@ def get_sql_report(
         try:
 
             connection.exec_driver_sql(
-                "START TRANSACTION READ ONLY"
+                ANALYTICS_BEGIN_SQL
             ).close()
 
             result = connection.execute(

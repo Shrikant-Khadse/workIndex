@@ -2,6 +2,7 @@
 WorkIndex
 Central Analytical SQL Repository
 """
+from app.database.connection import ANALYTICS_BEGIN_SQL
 
 import re
 
@@ -153,7 +154,7 @@ def execute_queries(
         try:
 
             connection.exec_driver_sql(
-                "START TRANSACTION READ ONLY"
+                ANALYTICS_BEGIN_SQL
             ).close()
 
             for query_id, sql in queries.items():

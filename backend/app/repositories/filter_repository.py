@@ -2,6 +2,7 @@
 WorkIndex
 Reusable Parameterized SQL Filter Builder
 """
+from app.database.connection import ANALYTICS_BEGIN_SQL
 
 from typing import Any
 
@@ -203,7 +204,7 @@ def count_filtered_jobs(
         try:
 
             connection.exec_driver_sql(
-                "START TRANSACTION READ ONLY"
+                ANALYTICS_BEGIN_SQL
             ).close()
 
             result = connection.execute(

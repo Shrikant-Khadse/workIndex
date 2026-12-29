@@ -1,3 +1,4 @@
+from app.database.connection import ANALYTICS_BEGIN_SQL
 from sqlalchemy import text
 
 from app.database.connection import engine
@@ -285,7 +286,7 @@ def get_career_matches(
         try:
 
             connection.exec_driver_sql(
-                "START TRANSACTION READ ONLY"
+                ANALYTICS_BEGIN_SQL
             ).close()
 
             selected_skills = [
@@ -766,7 +767,7 @@ def get_skill_gap_analysis(
         try:
 
             connection.exec_driver_sql(
-                "START TRANSACTION READ ONLY"
+                ANALYTICS_BEGIN_SQL
             ).close()
 
             selected_skills = [

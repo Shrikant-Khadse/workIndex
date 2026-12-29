@@ -1,3 +1,4 @@
+from app.database.connection import ANALYTICS_BEGIN_SQL
 from math import ceil
 
 from urllib.parse import urlsplit
@@ -356,7 +357,7 @@ def get_jobs(
         try:
 
             connection.exec_driver_sql(
-                "START TRANSACTION READ ONLY"
+                ANALYTICS_BEGIN_SQL
             ).close()
 
             summary = dict(
@@ -504,7 +505,7 @@ def get_job_detail(job_id: int):
         try:
 
             connection.exec_driver_sql(
-                "START TRANSACTION READ ONLY"
+                ANALYTICS_BEGIN_SQL
             ).close()
 
             row = connection.execute(
