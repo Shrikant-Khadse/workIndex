@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
+import { useDashboardSnapshot } from "../../api/dashboardSnapshot";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, ChevronUp, Search, SlidersHorizontal } from "lucide-react";
 import { apiGet } from "../../api/client";
@@ -92,7 +93,8 @@ export default function GlobalFilters() {
         staleTime: 5 * 60_000,
     });
 
-    const options = optionsQuery.data;
+    const snapshot = useDashboardSnapshot();
+    const options = optionsQuery.data ?? snapshot.data?.filters;
     const dirty = !equalFilters(draft, filters);
     const update = <K extends keyof JobFilterState,>(key: K, value: JobFilterState[K]) => {
         setDraft(previous => ({...previous, [key]: value}));
@@ -135,8 +137,8 @@ export default function GlobalFilters() {
                 </button>
             </div>
 
-            {optionsQuery.isPending && <p className="gf-help" role="status">Loading filter options…</p>}
-            {optionsQuery.isError && <p className="gf-help gf-error" role="alert">Filter options could not be loaded. <button type="button" onClick={() => void optionsQuery.refetch()}>Retry</button></p>}
+            {!options && (optionsQuery.isPending || snapshot.isPending) && <p className="gf-help" role="status">Loading filter options…</p>}
+            {!options && !snapshot.isPending && optionsQuery.isError && <p className="gf-help gf-error" role="alert">Filter options could not be loaded. <button type="button" onClick={() => void optionsQuery.refetch()}>Retry</button></p>}
 
             <div className="gf-main-grid">
                 <label className="gf-field">

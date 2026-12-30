@@ -1,4 +1,5 @@
 import { useState, type CSSProperties, type ReactNode } from "react";
+import { useDashboardSnapshot } from "../../api/dashboardSnapshot";
 import { useQuery } from "@tanstack/react-query";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
@@ -133,10 +134,14 @@ function SalaryChart({data, overview, loading, failed, retry}: {data?: SalaryOve
 }
 
 export default function DashboardPage() {
-    const {params} = useJobFilters();
+    const {params, activeCount} = useJobFilters();
+    const snapshot = useDashboardSnapshot();
+    const saved = activeCount === 0 ? snapshot.data : undefined;
     const query = useQuery({queryKey:["executive-dashboard",params],queryFn:({signal})=>fetchExecutiveDashboard(params,signal)});
     const salaryQuery = useQuery({queryKey:["dashboard-salary-bands",params],queryFn:({signal})=>apiGet<SalaryOverviewResponse>("/salary/overview",params,signal)});
-    const {data} = query;
+    const data = query.data ?? saved;
+    const salaryData = salaryQuery.data ?? saved?.salary;
+    const usingSaved = saved && (!query.data || !salaryQuery.data);
     const overview = data?.overview;
     const cities = data?.locations.locations.filter(c=>!c.is_remote_label && c.location_id!==null).slice(0,5) ?? [];
     const maxCity = Math.max(1,...cities.map(c=>c.total_jobs));
@@ -148,8 +153,13 @@ export default function DashboardPage() {
             <button type="button" className="ui-button ui-button-secondary" disabled={refreshing} onClick={()=>{void query.refetch();void salaryQuery.refetch();}}><RefreshCw size={15} className={refreshing?"animate-spin":""}/>{refreshing?"Refreshing…":"Refresh"}</button>
         </header>
         <GlobalFilters/>
-        {query.isPending && <div className="premium-card page-message" role="status">Loading the market dashboard…</div>}
-        {query.isError && <div className="premium-card page-message" role="alert"><strong>Unable to load dashboard data.</strong><p>{query.error.message} Check FastAPI on port 8000 and select Refresh.</p></div>}
+        {usingSaved && <p className="dash-note" role="status">
+            {query.isError || salaryQuery.isError
+                ? "Showing saved data for unavailable results. Select Refresh to retry."
+                : "Showing saved data while the dashboard updates."}
+        </p>}
+        {!data && (query.isPending || (activeCount === 0 && snapshot.isPending)) && <div className="premium-card page-message" role="status">Loading the market dashboard…</div>}
+        {!data && (activeCount > 0 || !snapshot.isPending) && query.isError && <div className="premium-card page-message" role="alert"><strong>Unable to load dashboard data.</strong><p>Please select Refresh to retry.</p></div>}
         {data && overview && <>
             <div className="dash-kpis">
                 {[
@@ -161,7 +171,7 @@ export default function DashboardPage() {
             </div>
             <div className="dash-grid">
                 <Panel title="Role analysis" to="/roles" detail={`${data.roles.total_roles} role categories`} className="dash-role-panel"><RoleCarousel key={JSON.stringify(params)} roles={data.roles.roles}/></Panel>
-                <Panel title="Salary benchmarks" to="/salary"><SalaryChart data={salaryQuery.data} overview={overview} loading={salaryQuery.isPending} failed={salaryQuery.isError} retry={()=>void salaryQuery.refetch()}/></Panel>
+                <Panel title="Salary benchmarks" to="/salary"><SalaryChart data={salaryData} overview={overview} loading={!salaryData && salaryQuery.isPending} failed={!salaryData && salaryQuery.isError} retry={()=>void salaryQuery.refetch()}/></Panel>
                 <Panel title="Fresher opportunities" to="/roles"><FresherGauge data={overview}/></Panel>
                 <Panel title="Top skills" to="/skills" detail={`${num(data.skills.unique_skills)} recorded skill labels`}>
                     {skills.length ? <div className="skill-rank-list">{skills.map(s=><div key={s.skill_id} className="skill-rank-row" tabIndex={0} data-readout={`${s.skill_name} · ${pct(s.demand_percentage)} of postings`}><span>{s.skill_name}</span><div className="lollipop-track"><i style={{width:`${s.jobs_requiring_skill/maxSkill*100}%`}}/></div><strong>{num(s.jobs_requiring_skill)}</strong></div>)}</div> : <div className="dash-empty">No skills found.</div>}
